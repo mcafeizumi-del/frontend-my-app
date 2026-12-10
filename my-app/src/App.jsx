@@ -3,6 +3,7 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import LIkeButton from './LikeButton';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -16,7 +17,11 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1><Hello></Hello></h1>
+          <h1>Hello</h1>
+          <div>
+            <h2>いいねボタンのテスト</h2>
+            <LIkeButton />
+          </div>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
