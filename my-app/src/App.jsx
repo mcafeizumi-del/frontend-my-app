@@ -5,7 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import LIkeButton from './assets/components/atoms/LikeButton';
 import LoginButton from './assets/components/atoms/LoginButton';
-import Button
+import Button from './components/atoms/Button';
 
 function App() {
  
