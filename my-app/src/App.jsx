@@ -4,6 +4,7 @@ import heroImg from './assets/hero.png';
 import reactLogo from './assets/react.svg';
 import viteLogo from './assets/vite.svg';
 import './App.css';
+import { Routes,Route } from "react-router-dom";
 import LIkeButton from './assets/components/atoms/LikeButton/LikeButton';
 import LoginButton from './assets/components/atoms/LoginButton/LoginButton';
 import Button from '/components/atoms/Button';
