@@ -12,6 +12,38 @@ import LikeButtonWithCount from './assets/components/atoms/LikeButtonWithCount/L
 function App() {
   const userName = "山田太郎"; 
 
+  const handleClick = () => {
+    alert("ボタンがクリックされました！");
+  };
+
+  const handleChange = (e) => {
+    console.log(e.target.value);
+  };
+
+  function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+      <button onclick={() => setCount(count + 1)}>
+      </button>
+    );
+  }
+
+  function TextInput() {
+    const [text, setText] = useStat("");
+
+    return (
+      <div>
+       <p>入力内容：{text}</p> 
+       <Inpit
+       type="text"
+       value={text}
+       onChange={(e) => setText(e.target.value)}
+       />
+      </div>
+
+    )
+  }
   return (
     <>
       <h1>こんにちは、{userName}さん！</h1>
@@ -19,8 +51,31 @@ function App() {
       <UserCard name={"佐藤花子"} age={28} />
       </div>
       <LikeButtonWithCount />
+      <button onClock={handleClick}>ここをクリック</button>
+      <input
+       type="text"
+       onChange={handleChange}
+       placeholder="文字を入力してください"
+       />
+      <Counter />
+      <TextInput />
     </>
   );
 }
+export default function GreetingApp() {
+  const [name, setName] = useState( '' );
 
-export default App;
+  return (
+    <div>
+     <input
+      type="text"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="名前を入力してください"
+      />
+
+      {/* 3. Stateの表示（リアルタイムに更新）*/}
+      <p>こんにちは、{name}さん！</p>
+    </div>
+  )
+}
