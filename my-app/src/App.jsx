@@ -3,10 +3,22 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
-import LIkeButton from './LikeButton';
+import LIkeButton from './assets/components/atoms/LikeButton';
+import LoginButton from './assets/components/atoms/LoginButton';
 
 function App() {
   const [count, setCount] = useState(0)
+  const name = "山田";
+  const element = <h1>こんにちは、{name}さん！</h1>
+
+    const items = ["React", "Vue", "Next.js"];
+  const list = (
+    <ul>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
 
   return (
     <>
@@ -18,10 +30,13 @@ function App() {
         </div>
         <div>
           <h1>Hello</h1>
+          {element}
           <div>
             <h2>いいねボタンのテスト</h2>
             <LIkeButton />
           </div>
+            <Loginbutton/>
+          {list}
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>

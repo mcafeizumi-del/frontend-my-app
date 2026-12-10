@@ -1,0 +1,13 @@
+button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.logged-in {
+    background-color: #fff;
+    color: #ccc;
+    border-color: #fff;
+}
