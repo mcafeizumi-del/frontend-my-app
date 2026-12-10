@@ -1,0 +1,25 @@
+button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.gray {
+    background-color: gray;
+    color: black;
+    border-color: gray;
+}
+
+button.blue {
+    background-color: blue;
+    color: black;
+    border-color: blue;
+}
+
+button.red {
+    background-color: red;
+    color: black;
+    border-color: red;
+}
