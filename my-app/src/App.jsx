@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect } from 'react';
+import { useState } from 'react';
+import heroImg from './assets/hero.png';
+import reactLogo from './assets/react.svg';
+import viteLogo from './assets/vite.svg';
+import './App.css';
 import LIkeButton from './assets/components/atoms/LikeButton/LikeButton';
 import LoginButton from './assets/components/atoms/LoginButton/LoginButton';
 import Button from '/components/atoms/Button';
@@ -11,6 +12,10 @@ import LikeButtonWithCount from './assets/components/atoms/LikeButtonWithCount/L
 
 function App() {
   const userName = "山田太郎"; 
+  const [data, setData] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [isLoading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleClick = () => {
     alert("ボタンがクリックされました！");
@@ -19,6 +24,39 @@ function App() {
   const handleChange = (e) => {
     console.log(e.target.value);
   };
+
+
+ useEffect(() => {
+
+ fetchData();
+
+  const fetchUsers = async () => {
+    setIsLoading(true);
+
+    try {
+      const response = await fetch("https://jsonplaceholder.typicode.com/users");
+      if (!response.ok) throw new Error('エラーが発生しました');
+      const data = await response.json(); 
+      setUsers(data); 
+     } catch (err) {
+       setError('データの取得に失敗しました');
+     } finally {
+       setIsLoading(false); //ローディングをオフ
+     }
+   };
+   fetchUsers();
+  }, []);
+
+    if (isLoading) return <p>読み込み中...</p>;
+    if (error) return <p>{error}</p>;
+    return (
+      <ul>
+        {users.map(user => (
+          <li key={users.id}>{isSecureContext.name}</li>
+        ))}
+      </ul>
+    );
+     
 
   function Counter() {
     const [count, setCount] = useState(0);
@@ -73,6 +111,21 @@ export default function GreetingApp() {
       onChange={(e) => setName(e.target.value)}
       placeholder="名前を入力してください"
       />
+      <div>
+        <h2>APIが取得したデータ</h2>
+        <div>Name:{data.name}</div>
+        <div>Average Age:{data.age}</div>
+        {isLoading ? (
+          "Loading..."
+        ) :(
+          <ul>
+            {users.map((user) => (
+              <li Key={user.id}>{user.name}</li>
+            ))}
+          </ul>
+        )}
+        {error ? "エラーが発生しました" : ""}
+      </div>
 
       {/* 3. Stateの表示（リアルタイムに更新）*/}
       <p>こんにちは、{name}さん！</p>
