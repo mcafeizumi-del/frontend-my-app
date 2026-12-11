@@ -1,3 +1,14 @@
+nav ul {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+nav ul li {
+  list-style: none;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
