@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import ArticleDetail from '../components/organisms/ArticleDetail';
+import { dummyArticles } from '../data/dummyArticles';
+
+// 【バックエンド連携】課題①で作成した json-server のエンドポイント
+const API_URL = 'http://localhost:3000/articles';
+
+export default function Article() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const [article, setArticle] = useState(null);
+
+  useEffect(() => {
+    // 【バックエンド連携】GET /articles/:id で特定の記事を取得
+    fetch(`${API_URL}/${id}`)
+      .then((res) => {
+        if (!res.ok) throw new Error('API fetch failed');
+        return res.json();
+      })
+      .then((data) => setArticle(data))
+      .catch(() => {
+        // バックエンド未起動時のフォールバック（ダミーデータから該当IDを検索）
+        const fallback = dummyArticles.find((item) => item.id === id);
+        setArticle(fallback || null);
+      });
+  }, [id]);
+
+  const handleDelete = async () => {
+    if (!window.confirm('この記事を削除しますか？')) return;
+
+    // 【バックエンド連携】DELETE /articles/:id で記事を削除
+    await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+    navigate('/');
+  };
+
+  if (!article) {
+    return <div className="text-center py-10 text-gray-500">読み込み中...</div>;
+  }
+
+  const canEdit = Boolean(user && user.name === article.author);
+
+  return (
+    <ArticleDetail
+      article={article}
+      canEdit={canEdit}
+      onDelete={handleDelete}
+    />
+  );
+}
