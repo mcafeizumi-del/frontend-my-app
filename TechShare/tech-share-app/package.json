@@ -1,4 +1,5 @@
 {
+  "homepage": "https://mcafeizumi-del.github.io/frontend-my-app",
   "name": "tech-share-app",
   "private": true,
   "version": "0.0.0",
@@ -6,10 +7,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "lint": "oxlint",
     "preview": "vite preview",
     "server": "json-server --watch db.json --port 3000"
   },
+  
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -22,6 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.4.20",
+    "gh-pages": "^6.3.0",
     "json-server": "^1.0.0-beta.15",
     "oxlint": "^1.94.0",
     "postcss": "^8.4.49",
