@@ -1,19 +1,26 @@
 {
-    "articles": [
-        {
-            "id": "1",
-            "title": "東野圭吾はプロジェクト名？",
-            "content": "## 多様な作風ゆえに、シェークスピア疑惑が...",
-            "author": "Ichiro Suzuki",
-            "createdAt": "2026-05-14"
-        },
-        {
-            "id": "2",
-            "title": "瀬尾まいこの作品について",
-            "content": "## 読んだ後になぜ心があたたまるのか...",
-            "author": "Hanako Yamada",
-            "createdAt": "2026-06-14"
-        }
-
-    ]
+  "articles": [
+    {
+      "id": "1",
+      "title": "東野圭吾はプロジェクト名？",
+      "content": "## 多様な作風ゆえに、シェークスピア疑惑が...",
+      "author": "Ichiro Suzuki",
+      "createdAt": "2026-05-14"
+    },
+    {
+      "id": "2",
+      "title": "瀬尾まいこの作品について",
+      "content": "## 読んだ後になぜ心があたたまるのか...",
+      "author": "Hanako Yamada",
+      "createdAt": "2026-06-14"
+    },
+    {
+      "title": "Irabu Ichiro 奥田英朗の描く「伊良部一郎」",
+      "content": "## 本屋大賞は伊達ではない！\n伊良部一郎は本当にバカなのか？\n## 読み終わったときのなんともいえない爽快感\n伊良部一郎は底が見えない人物なのである。",
+      "author": "Book Taro",
+      "createdAt": "2026-12-14",
+      "id": "xSg63Ci8mP4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
