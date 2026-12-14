@@ -6,7 +6,7 @@ export default function Logo() {
       to="/"
       className="text-xl font-bold text-blue-600 hover:text-blue-700 transition"
     >
-      TechShare
+      BookShare
     </Link>
   );
 }
