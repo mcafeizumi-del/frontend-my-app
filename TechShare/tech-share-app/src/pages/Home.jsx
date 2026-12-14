@@ -6,6 +6,7 @@ import { dummyArticles } from '../data/dummyArticles';
 
 // 【バックエンド連携】課題①で作成した json-server のエンドポイント
 const API_URL = 'http://localhost:3000/articles';
+const LOCAL_STORAGE_KEY = 'techshare_local_articles';
 
 export default function Home() {
   const [articles, setArticles] = useState([]);
@@ -22,8 +23,9 @@ export default function Home() {
       })
       .then((data) => setArticles(data))
       .catch(() => {
-        // バックエンド未起動時のフォールバックとしてダミーデータを表示
-        setArticles(dummyArticles);
+        // バックエンド未起動時のフォールバック（ローカル投稿記事があれば優先表示）
+        const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        setArticles(saved.length > 0 ? saved : dummyArticles);
       });
   }, []);
 
