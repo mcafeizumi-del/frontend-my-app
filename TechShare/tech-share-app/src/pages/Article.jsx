@@ -6,6 +6,7 @@ import { dummyArticles } from '../data/dummyArticles';
 
 // 【バックエンド連携】課題①で作成した json-server のエンドポイント
 const API_URL = 'http://localhost:3000/articles';
+const LOCAL_STORAGE_KEY = 'techshare_local_articles';
 
 export default function Article() {
   const { id } = useParams();
@@ -22,8 +23,10 @@ export default function Article() {
       })
       .then((data) => setArticle(data))
       .catch(() => {
-        // バックエンド未起動時のフォールバック（ダミーデータから該当IDを検索）
-        const fallback = dummyArticles.find((item) => item.id === id);
+        // バックエンド未起動時のフォールバック（ローカル投稿記事も検索対象に含める）
+        const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        const all = saved.length > 0 ? saved : dummyArticles;
+        const fallback = all.find((item) => item.id === id);
         setArticle(fallback || null);
       });
   }, [id]);
@@ -31,8 +34,17 @@ export default function Article() {
   const handleDelete = async () => {
     if (!window.confirm('この記事を削除しますか？')) return;
 
-    // 【バックエンド連携】DELETE /articles/:id で記事を削除
-    await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+    try {
+      // 【バックエンド連携】DELETE /articles/:id で記事を削除
+      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('削除に失敗しました');
+    } catch {
+      // バックエンド未起動時のローカル削除フォールバック
+      const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+      const baseList = saved.length > 0 ? saved : dummyArticles;
+      const filtered = baseList.filter((item) => item.id !== id);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(filtered));
+    }
     navigate('/');
   };
 
