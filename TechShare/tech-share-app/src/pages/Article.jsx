@@ -5,7 +5,8 @@ import ArticleDetail from '../components/organisms/ArticleDetail';
 import { dummyArticles } from '../data/dummyArticles';
 
 // 【バックエンド連携】課題①で作成した json-server のエンドポイント
-const API_URL = 'http://localhost:3000/articles';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL = `${BASE_URL}/articles`;
 const LOCAL_STORAGE_KEY = 'techshare_local_articles';
 
 export default function Article() {
